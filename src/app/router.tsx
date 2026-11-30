@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import Layout from "./layout";
 import Home from "./pages/home";
 import Library from "./pages/library";
+import Lyrics from "./pages/lyrics";
 import Playlist from "./pages/playlist";
 import Add from "./pages/add";
 import Settings from "./pages/settings";
@@ -15,11 +16,17 @@ export default function Router() {
             <Route element={<Layout />}>
                 <Route index element={<Home />} />
                 <Route path="library" element={<Library />} />
+
+                <Route path="lyrics" element={<Lyrics />} />
+                <Route path="lyrics/:id" element={<Lyrics />} />
+
                 <Route path="playlist" element={<Playlist />} />
                 <Route path="playlist/:id" element={<Playlist />} />
+
                 <Route path="settings" element={<Settings />} />
                 <Route path="search" element={<Search />} />
                 <Route path="add" element={<Add />} />
+
                 <Route path="*" element={<Home />} />
             </Route>
         </Routes>

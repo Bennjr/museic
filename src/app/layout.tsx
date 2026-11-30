@@ -1,9 +1,9 @@
-import Sidebar from "@components/sidebar";
+import Sidebar from "@/components/extra/sidebar";
 import NowPlayingBar from "@components/now-playing-bar";
-import Decoration from "@components/decoration";
-import AddButton from "@components/add";
+import Decoration from "@/components/extra/decoration";
+import AddButton from "@/components/extra/add";
 import { Outlet } from "react-router-dom";
-import Topbar from "@components/topbar";
+import Topbar from "@/components/extra/topbar";
 
 
 export default function Layout() {

@@ -111,6 +111,46 @@
     0 1px 2px color-mix(in srgb, black 30%, transparent);
 }
 
+/* SELECT */
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  padding: 0.2rem;
+  font: inherit;
+  color: var(--color-icon);
+  background-color: var(--color-foreground);
+  cursor: pointer;
+
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:hover {
+  border-color: var(--color-accent);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* the popup list (styling support varies by browser) */
+select option {
+  background-color: var(--color-foreground);
+  color: var(--color-icon);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;

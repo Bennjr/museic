@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { ComponentType } from "react";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
-import { usePlaylists, createPlaylist } from "../../app/utils/playlist";
-import type { Playlist } from "../../app/utils/playlist";
+import { usePlaylists, createPlaylist } from "../../../app/utils/playlist";
+import type { Playlist } from "../../../app/utils/playlist";
 import { useNavigate, useMatch, NavLink } from "react-router-dom";
 
 type ViewMode = "list" | "compact" | "grid";
@@ -164,7 +164,7 @@ export default function Sidebar() {
                 <div className="p-4 space-y-6 h-full flex flex-col">
                     <div className="flex flex-col gap-1">
                         <NavItem to="/" icon={Home} label="Home" />
-                        <NavItem to="/songs" icon={Music} label="Songs" />
+                        <NavItem to="/lyrics" icon={Home} label="Lyrics" />
                         <NavItem to="/library" icon={LibraryBig} label="Library" />
                     </div>
 

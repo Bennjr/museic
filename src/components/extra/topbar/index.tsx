@@ -1,7 +1,7 @@
 import { Cog, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { openSettings } from "../../app/utils/open-settings";
+import { openSettings } from "../../../app/utils/open-settings";
 
 export default function Topbar() {
     const [search, setSearch] = useState("");
