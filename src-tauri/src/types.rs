@@ -80,7 +80,7 @@ pub struct QueueState(pub Mutex<Queue>);
 // ══════════════════════════════════════
 
 #[derive(serde::Serialize, sqlx::FromRow, Clone)]
-pub struct Playlist {
+pub struct Collection {
     pub id: i64,
     pub name: String,
     pub description: String,

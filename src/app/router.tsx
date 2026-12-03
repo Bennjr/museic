@@ -4,7 +4,7 @@ import Layout from "./layout";
 import Home from "./pages/home";
 import Library from "./pages/library";
 import Lyrics from "./pages/lyrics";
-import Playlist from "./pages/playlist";
+import Collection from "./pages/collection";
 import Add from "./pages/add";
 import Settings from "./pages/settings";
 import Search from "./pages/search";
@@ -20,8 +20,8 @@ export default function Router() {
                 <Route path="lyrics" element={<Lyrics />} />
                 <Route path="lyrics/:id" element={<Lyrics />} />
 
-                <Route path="playlist" element={<Playlist />} />
-                <Route path="playlist/:id" element={<Playlist />} />
+                <Route path="collection" element={<Collection />} />
+                <Route path="collection/:id" element={<Collection />} />
 
                 <Route path="settings" element={<Settings />} />
                 <Route path="search" element={<Search />} />

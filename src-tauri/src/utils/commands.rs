@@ -135,7 +135,7 @@ pub async fn play_playlist(
     audio: tauri::State<'_, audio::AudioHandle>,
     current: tauri::State<'_, types::CurrentSong>,
 ) -> Result<Option<types::Song>, String> {
-    db::play_playlist(
+    db::play_collection(
         &app,
         &pool,
         &queue,
@@ -236,8 +236,8 @@ pub async fn get_never_played(
 #[tauri::command]
 pub async fn get_playlists(
     pool: tauri::State<'_, sqlx::SqlitePool>,
-) -> Result<Vec<types::Playlist>, String> {
-    db::get_playlists(&pool).await.map_err(|e| e.to_string())
+) -> Result<Vec<types::Collection>, String> {
+    db::get_collections(&pool).await.map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -246,7 +246,7 @@ pub async fn create_playlist(
     description: String,
     pool: tauri::State<'_, sqlx::SqlitePool>,
 ) -> Result<i64, String> {
-    db::create_playlist(&pool, &name, &description)
+    db::create_collection(&pool, &name, &description)
         .await
         .map_err(|e| e.to_string())
 }
@@ -256,7 +256,7 @@ pub async fn delete_playlist(
     id: i64,
     pool: tauri::State<'_, sqlx::SqlitePool>,
 ) -> Result<(), String> {
-    db::delete_playlist(&pool, id)
+    db::delete_collection(&pool, id)
         .await
         .map_err(|e| e.to_string())
 }
@@ -267,7 +267,7 @@ pub async fn add_to_playlist(
     playlist_id: i64,
     song_id: i64,
 ) -> Result<(), String> {
-    db::add_to_playlist(&pool, playlist_id, song_id)
+    db::add_to_collection(&pool, playlist_id, song_id)
         .await
         .map_err(|e| e.to_string())
 }
@@ -276,11 +276,11 @@ pub async fn add_to_playlist(
 pub async fn get_playlist_with_songs(
     id: i64,
     pool: tauri::State<'_, sqlx::SqlitePool>,
-) -> Result<(types::Playlist, Vec<types::Song>), String> {
-    let playlist = db::get_playlist(&pool, id)
+) -> Result<(types::Collection, Vec<types::Song>), String> {
+    let playlist = db::get_collection(&pool, id)
         .await
         .map_err(|e| e.to_string())?;
-    let songs = db::get_playlist_songs(&pool, id)
+    let songs = db::get_collection_songs(&pool, id)
         .await
         .map_err(|e| e.to_string())?;
     Ok((playlist, songs))
@@ -331,11 +331,11 @@ pub async fn get_songs_by_sort(
 pub async fn search_playlists(
     query: String,
     pool: tauri::State<'_, sqlx::SqlitePool>,
-) -> Result<Vec<types::Playlist>, String> {
+) -> Result<Vec<types::Collection>, String> {
     if query.trim().is_empty() {
         return Ok(vec![]);
     }
-    db::search_playlists(&pool, &query, 10)
+    db::search_collections(&pool, &query, 10)
         .await
         .map_err(|e| e.to_string())
 }

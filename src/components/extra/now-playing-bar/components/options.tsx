@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Plus, Repeat, Repeat1, Shuffle, Volume2, VolumeOff, MicVocal, Ellipsis } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 
-import { Song } from "../../../app/utils/player"
+import { Song } from "../../../../app/utils/player"
 import { NavLink } from "react-router-dom";
 
 type RepeatMode = "off" | "all" | "one";

@@ -1,5 +1,5 @@
 import Sidebar from "@/components/extra/sidebar";
-import NowPlayingBar from "@components/now-playing-bar";
+import NowPlayingBar from "@/components/extra/now-playing-bar";
 import Decoration from "@/components/extra/decoration";
 import AddButton from "@/components/extra/add";
 import { Outlet } from "react-router-dom";

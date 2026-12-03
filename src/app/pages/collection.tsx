@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 type Song = { id: number; name: string; description: string; author: string; added: string; length: string };
 type PlaylistMeta = { id: number; name: string; description: string; created: string };
 
-export default function Playlist() {
+export default function Collection() {
     const navigate = useNavigate();
     const { id } = useParams();
     const playlistId = Number(id);

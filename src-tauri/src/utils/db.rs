@@ -44,7 +44,15 @@ pub async fn init_db(app_data_dir: &Path) -> Result<SqlitePool, sqlx::Error> {
 
     sqlx::query(
         r#"
-        CREATE TABLE IF NOT EXISTS playlists (
+        CREATE TABLE IF NOT EXISTS lyrics (
+            "#,
+    )
+    .execute(&pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS collections (
             id INTEGER PRIMARY KEY,
             name TEXT NOT NULL,
             description TEXT,
@@ -57,11 +65,11 @@ pub async fn init_db(app_data_dir: &Path) -> Result<SqlitePool, sqlx::Error> {
 
     sqlx::query(
         r#"
-        CREATE TABLE IF NOT EXISTS playlist_songs (
-            playlist_id INTEGER NOT NULL REFERENCES playlists(id) ON DELETE CASCADE,
+        CREATE TABLE IF NOT EXISTS collection_songs (
+            collection_id INTEGER NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
             song_id INTEGER NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
             position INTEGER NOT NULL,
-            PRIMARY KEY (playlist_id, song_id)
+            PRIMARY KEY (collection_id, song_id)
         )
         "#,
     )
@@ -317,17 +325,17 @@ pub async fn play_songs(
     Ok(activate(app, pool, queue, audio, current, songs, start_index).await)
 }
 
-pub async fn play_playlist(
+pub async fn play_collection(
     app: &tauri::AppHandle,
     pool: &sqlx::SqlitePool,
     queue: &types::QueueState,
     audio: &audio::AudioHandle,
     current: &types::CurrentSong,
-    playlist_id: i64,
+    collection_id: i64,
     start_index: Option<usize>,
     shuffled: bool,
 ) -> Result<Option<types::Song>, String> {
-    let mut songs = get_playlist_songs(pool, playlist_id)
+    let mut songs = get_collection_songs(pool, collection_id)
         .await
         .map_err(|e| e.to_string())?;
     let start = if shuffled {
@@ -541,60 +549,64 @@ pub async fn get_songs_by_sort(
 }
 
 // ══════════════════════════════════════
-//  PLAYLIST MANAGEMENT
+//  CollectionMANAGEMENT
 // ══════════════════════════════════════
 
-pub async fn create_playlist(
+pub async fn create_collection(
     pool: &sqlx::SqlitePool,
     name: &str,
     description: &str,
 ) -> Result<i64, sqlx::Error> {
-    let id = sqlx::query("INSERT INTO playlists (name, description, created) VALUES (?1, ?2, ?3)")
-        .bind(name)
-        .bind(description)
-        .bind(chrono::Local::now().to_rfc3339())
-        .execute(pool)
-        .await?
-        .last_insert_rowid();
+    let id =
+        sqlx::query("INSERT INTO collections (name, description, created) VALUES (?1, ?2, ?3)")
+            .bind(name)
+            .bind(description)
+            .bind(chrono::Local::now().to_rfc3339())
+            .execute(pool)
+            .await?
+            .last_insert_rowid();
     Ok(id)
 }
 
-pub async fn delete_playlist(pool: &sqlx::SqlitePool, playlist_id: i64) -> Result<(), sqlx::Error> {
+pub async fn delete_collection(
+    pool: &sqlx::SqlitePool,
+    collection_id: i64,
+) -> Result<(), sqlx::Error> {
     sqlx::query(
         r#"
-            DELETE FROM playlists WHERE id = ?1
+            DELETE FROM collections WHERE id = ?1
         "#,
     )
-    .bind(playlist_id)
+    .bind(collection_id)
     .execute(pool)
     .await?;
 
     Ok(())
 }
 
-pub async fn add_to_playlist(
+pub async fn add_to_collection(
     pool: &sqlx::SqlitePool,
-    playlist_id: i64,
+    collection_id: i64,
     song_id: i64,
 ) -> Result<(), sqlx::Error> {
     let next_pos: i64 = sqlx::query_scalar(
         r#"
         SELECT COALESCE(MAX(position), 0) + 1
-        FROM playlist_songs
-        WHERE playlist_id = ?
+        FROM collection_songs
+        WHERE collection_id = ?
         "#,
     )
-    .bind(playlist_id)
+    .bind(collection_id)
     .fetch_one(pool)
     .await?;
 
     sqlx::query(
         r#"
-        INSERT INTO playlist_songs (playlist_id, song_id, position)
+        INSERT INTO collection_songs (collection_id, song_id, position)
         VALUES (?, ?, ?)
         "#,
     )
-    .bind(playlist_id)
+    .bind(collection_id)
     .bind(song_id)
     .bind(next_pos)
     .execute(pool)
@@ -603,38 +615,40 @@ pub async fn add_to_playlist(
     Ok(())
 }
 
-pub async fn get_playlist_songs(
+pub async fn get_collection_songs(
     pool: &sqlx::SqlitePool,
-    playlist_id: i64,
+    collection_id: i64,
 ) -> Result<Vec<types::Song>, sqlx::Error> {
     let sql = format!(
         "SELECT {SONG_COLUMNS} \
         FROM songs s
-        JOIN playlist_songs ps ON ps.song_id = s.id
-        WHERE ps.playlist_id = ?1
+        JOIN collection_songs ps ON ps.song_id = s.id
+        WHERE ps.collection_id = ?1
         ORDER BY ps.position"
     );
 
     sqlx::query_as::<_, types::Song>(&sql)
-        .bind(playlist_id)
+        .bind(collection_id)
         .fetch_all(pool)
         .await
 }
 
-pub async fn get_playlists(pool: &sqlx::SqlitePool) -> Result<Vec<types::Playlist>, sqlx::Error> {
-    sqlx::query_as::<_, types::Playlist>(
-        "SELECT id, name, description, created FROM playlists ORDER BY created DESC",
+pub async fn get_collections(
+    pool: &sqlx::SqlitePool,
+) -> Result<Vec<types::Collection>, sqlx::Error> {
+    sqlx::query_as::<_, types::Collection>(
+        "SELECT id, name, description, created FROM collections ORDER BY created DESC",
     )
     .fetch_all(pool)
     .await
 }
 
-pub async fn get_playlist(
+pub async fn get_collection(
     pool: &sqlx::SqlitePool,
     id: i64,
-) -> Result<types::Playlist, sqlx::Error> {
-    sqlx::query_as::<_, types::Playlist>(
-        "SELECT id, name, description, created FROM playlists WHERE id = ?1",
+) -> Result<types::Collection, sqlx::Error> {
+    sqlx::query_as::<_, types::Collection>(
+        "SELECT id, name, description, created FROM collections WHERE id = ?1",
     )
     .bind(id)
     .fetch_one(pool)
@@ -664,19 +678,19 @@ pub async fn search_songs(
         .await
 }
 
-pub async fn search_playlists(
+pub async fn search_collections(
     pool: &sqlx::SqlitePool,
     query: &str,
     limit: i64,
-) -> Result<Vec<types::Playlist>, sqlx::Error> {
+) -> Result<Vec<types::Collection>, sqlx::Error> {
     let pattern = format!("%{query}%");
     let sql = format!(
-        "SELECT id, name, description, created FROM playlists \
+        "SELECT id, name, description, created FROM collections \
          WHERE name LIKE ?1 OR description LIKE ?1 \
          ORDER BY name \
          LIMIT ?2"
     );
-    sqlx::query_as::<_, types::Playlist>(&sql)
+    sqlx::query_as::<_, types::Collection>(&sql)
         .bind(pattern)
         .bind(limit)
         .fetch_all(pool)
