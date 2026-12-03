@@ -9,7 +9,6 @@ import Add from "./pages/add";
 import Settings from "./pages/settings";
 import Search from "./pages/search";
 
-
 export default function Router() {
     return (
         <Routes>

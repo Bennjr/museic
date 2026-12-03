@@ -42,13 +42,17 @@ pub async fn init_db(app_data_dir: &Path) -> Result<SqlitePool, sqlx::Error> {
     .execute(&pool)
     .await?;
 
+    /*  when ready to add more rubust lyric systems
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS lyrics (
-            "#,
+            song_id INTEGER NOT NULL REFRENCES songs(id) ON DELETE CASCADE
+
+    )"#,
     )
     .execute(&pool)
     .await?;
+    */
 
     sqlx::query(
         r#"

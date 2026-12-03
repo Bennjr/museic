@@ -1,6 +1,6 @@
 // color-provider.tsx
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { getStore } from "../utils/settings-store";
+import { getStore } from "../stores/settings-store";
 import { listen } from "@tauri-apps/api/event";
 
 type ColorContext = {
@@ -27,7 +27,6 @@ export function ColorProvider({ children }: { children: ReactNode }) {
             if (saved) setAccentState(saved);
         });
 
-        // picks up changes made from the settings window
         const unlisten = listen<{ accent: string }>("accent-changed", (event) => {
             setAccentState(event.payload.accent);
         });
@@ -46,7 +45,6 @@ export function ColorProvider({ children }: { children: ReactNode }) {
             await store.set("accent", color);
             await store.save();
         });
-        // notify other windows (e.g. this one, if settings is open elsewhere)
         import("@tauri-apps/api/event").then(({ emit }) => emit("accent-changed", { accent: color }));
     };
 

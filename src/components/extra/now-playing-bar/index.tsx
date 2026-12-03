@@ -6,13 +6,16 @@ import Options from "./components/options";
 import { SongInfo } from "./components/song-info"
 import PlayBar from "./components/play-bar";
 import NowPlayingExpanded from "./components/now-playing-expanded";
-import { usePlayer } from "../../../app/utils/player";
+import { usePlayer } from "../../../app/stores/player-store";
+import { useFs } from "@/app/providers/fs-provider";
 
 const iconBtn = "p-2 rounded-full hover:bg-accent transition-default";
 
 export default function NowPlayingBar() {
     const [expanded, setExpanded] = useState(false);
     const player = usePlayer();
+
+    const { isFs, toggle } = useFs();
 
     const togglePlay = async () => {
         await invoke(player.playing ? "pause_song" : "resume_song");
@@ -54,7 +57,7 @@ export default function NowPlayingBar() {
 
                     <div className="flex flex-row items-center gap-2 shrink-0">
                         <Options currentSong={player.currentSong} />
-                        <button className={iconBtn} aria-label="Expand" onClick={() => setExpanded(true)}>
+                        <button className={iconBtn} aria-label="Expand" onClick={toggle}>
                             <ChevronUp size={18} />
                         </button>
                     </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useColor } from "@/app/data/color-provider";
+import { useColor } from "@/app/providers/color-provider";
 
 import { SectionHeading } from "./components/section-heading";
 import { SettingsGroup } from "@/components/setting-items/components/group";

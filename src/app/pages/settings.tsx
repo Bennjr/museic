@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { Music, Palette, User, Info, Keyboard, Search } from "lucide-react";
-import Decoration from "../../components/extra/decoration";
+import Decoration from "../../components/extra/win-decoration";
 
 import { AboutSettings } from "@components/setting-items/about";
 import { AppearanceSettings } from "@components/setting-items/appearence";
