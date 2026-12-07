@@ -8,7 +8,7 @@ import Collection from "./pages/collection";
 import Add from "./pages/add";
 import Settings from "./pages/settings";
 import Search from "./pages/search";
-import FullScreen from "./pages/full-screen";
+import FullScreen from "./pages/single";
 
 export default function Router() {
     return (

@@ -1,17 +1,19 @@
-import { useRef, useState } from "react";
+import SongRow from "@/components/common/song-row"
+import { useEffect, useRef, useState } from "react";
+import { Song } from "../stores/player-store";
+import { Play } from "lucide-react"
 
 const MIN_WIDTH = 300;
 const MAX_WIDTH = 1280;
 
-const temp_data = Array.from({ length: 7 }, (_, i) => ({
-    id: i,
-    name: "Some name",
-    cover: "Some name",
-}));
-
 export default function FullScreen() {
+    const [songs, setSongs] = useState<Song[]>([]);
     const [width, setWidth] = useState(256);
     const drag = useRef<{ startX: number; startWidth: number } | null>(null);
+
+    useEffect(() => {
+        //setSongs(invoke(""))
+    })
 
     const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -33,12 +35,15 @@ export default function FullScreen() {
     return (
         <div className="w-full h-full min-h-0 flex">
             <section className="flex-1 min-w-0 min-h-0">
-                <div className="flex w-full h-full bg-blue-500 items-center justify-center">
+                <div className="flex w-full h-full items-center justify-center">
                     <img
                         src="/uraliin.jpg"
                         alt="song cover"
-                        className="max-w-full max-h-full object-contain xl:p-6 rounded-lg"
+                        className="max-w-full max-h-full object-contain xl:p-6 rounded-lg hover:shadow-2xl"
                     />
+                    <div className="absolute bg-black p-4 rounded-full transparent-90">
+                        <Play className="w-8 h-auto" />
+                    </div>
                 </div>
             </section>
 
@@ -53,18 +58,17 @@ export default function FullScreen() {
 
             <aside
                 style={{ width }}
-                className="shrink-0 min-h-0 flex flex-col gap-4"
+                className="shrink-0 min-h-0 flex flex-col gap-4 px-4 py-8 border-l border-foreground"
             >
-                <div className="w-full h-16 shrink-0 bg-blue-500 flex flex-row gap-6">
+                <div className="w-full h-16 shrink-0 flex flex-row gap-6 border-b border-foreground">
                     <button>One</button>
                     <button>Two</button>
                     <button>Three</button>
-                    <button>Four</button>
                 </div>
                 <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4">
-                    {temp_data.map((i) => (
-                        <li key={i.id} className="w-full h-12 bg-gray-500 rounded-sm shrink-0">
-                            <p>{i.name}</p>
+                    {songs.map((song: Song) => (
+                        <li key={song.id} className="w-full h-12 bg-foreground rounded-sm shrink-0">
+                            <SongRow song={song} index={1} fields={["index", "name", "length"]} />
                         </li>
                     ))}
                 </ul>

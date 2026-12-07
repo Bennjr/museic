@@ -145,7 +145,6 @@ select:disabled {
   cursor: not-allowed;
 }
 
-/* the popup list (styling support varies by browser) */
 select option {
   background-color: var(--color-foreground);
   color: var(--color-icon);

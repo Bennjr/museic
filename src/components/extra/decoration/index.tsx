@@ -1,0 +1,85 @@
+import { X, Minus, Square, Copy, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { useLocation, useNavigate } from "react-router-dom";
+
+
+const appWindow = getCurrentWindow();
+
+export default function Decoration() {
+    const [isMaximized, setIsMaximized] = useState(false);
+    const [search, setSearch] = useState("");
+    const navigate = useNavigate();
+    const location = useLocation();
+    const previousPath = useRef<string>("/");
+
+    const handleChange = (value: string) => {
+        setSearch(value);
+        const trimmed = value.trim();
+
+        if (trimmed) {
+            if (location.pathname !== "/search") {
+                previousPath.current = location.pathname + location.search;
+            }
+            navigate(`/search?q=${encodeURIComponent(value)}`, {
+                replace: location.pathname === "/search",
+            });
+        } else if (location.pathname === "/search") {
+            navigate(previousPath.current);
+        }
+    };
+
+    useEffect(() => {
+        if (location.pathname !== "/search" && search) {
+            setSearch("");
+        }
+    }, [location.pathname]);
+
+    useEffect(() => {
+        const sync = () => appWindow.isMaximized().then(setIsMaximized);
+        sync();
+
+        const unlisten = appWindow.onResized(sync);
+        return () => {
+            unlisten.then((f) => f());
+        };
+    }, []);
+
+    const buttonClass =
+        "h-full px-3 flex items-center justify-center hover:bg-gray-500 transition-default";
+
+    return (
+        <div data-tauri-drag-region className="w-full h-8 grid grid-cols-5 bg-extra">
+            <section data-tauri-drag-region className="flex flex-row items-center px-2">
+                <img src="/brand/logo-white-on-nothing.svg" alt="" className="size-5" />
+                <h1 className="text-sm font-bold">Museic</h1>
+            </section>
+            <section className="relative flex w-full max-w-[600px] col-span-3 justify-center">
+                <div className="relative flex w-full h-full items-center">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-c-text/50 pointer-events-none" />
+                    <input
+                        type="text"
+                        placeholder="Search..."
+                        value={search}
+                        onChange={(e) => handleChange(e.target.value)}
+                        className="w-full h-6 pl-10 pr-3 rounded-lg bg-white/10 text-sm placeholder:text-c-text/40 outline-none focus:bg-white/15 transition-colors"
+                    />
+                </div>
+            </section>
+            <section className="w-full h-8 flex flex-row justify-end">
+                <button className={buttonClass} onClick={() => appWindow.minimize()}>
+                    <Minus size={16} />
+                </button>
+                <button className={buttonClass} onClick={() => appWindow.toggleMaximize()}>
+                    {isMaximized ? <Copy size={14} /> : <Square size={14} />}
+                </button>
+                <button
+                    className="h-full px-3 flex items-center justify-center hover:bg-red-600 transition-default"
+                    onClick={() => appWindow.close()}
+                >
+                    <X size={16} />
+                </button>
+            </section>
+        </div>
+    );
+}

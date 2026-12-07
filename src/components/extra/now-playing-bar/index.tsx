@@ -1,7 +1,6 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ChevronUp, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
-import { useNavigate, NavLink, useLocation } from "react-router-dom";
 
 import Options from "./components/options";
 import { SongInfo } from "./components/song-info"
