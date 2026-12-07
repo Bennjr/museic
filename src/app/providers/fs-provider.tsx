@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+const FS_ROUTE = "/full-screen";
 
 type FsContextType = {
     isFs: boolean;
-    enter: () => void;
-    exit: () => void;
     toggle: () => void;
 };
 
@@ -16,20 +17,21 @@ export function useFs() {
 }
 
 export default function FsProvider({ children }: { children: ReactNode }) {
-    const [isFs, setIsFs] = useState(false);
+    const { pathname, search } = useLocation();
+    const navigate = useNavigate();
 
-    const enter = useCallback(() => setIsFs(true), []);
-    const exit = useCallback(() => setIsFs(false), []);
-    const toggle = useCallback(() => setIsFs((v) => !v), []);
+    const isFs = pathname === FS_ROUTE;
+    const previous = useRef("/");
 
     useEffect(() => {
-        if (!isFs) return;
-        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsFs(false);
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [isFs]);
+        if (!isFs) previous.current = pathname + search;
+    }, [pathname, search, isFs]);
 
-    const value = useMemo(() => ({ isFs, enter, exit, toggle }), [isFs, enter, exit, toggle]);
+    const toggle = useCallback(() => {
+        navigate(isFs ? previous.current : FS_ROUTE);
+    }, [isFs, navigate]);
+
+    const value = useMemo(() => ({ isFs, toggle }), [isFs, toggle]);
 
     return <FsContext.Provider value={value}>{children}</FsContext.Provider>;
 }

@@ -31,7 +31,7 @@ export default function PlayBar({ position, duration, onSeek }: {
     };
 
     return (
-        <div className="flex-1 flex flex-row items-center gap-3 text-xs text-gray-400 tabular-nums">
+        <div className="flex-1 flex flex-row items-center gap-3 text-xs text-gray-400 tabular-nums max-w-800">
             <span className="w-10 text-right">{formatTime(shown)}</span>
             <input
                 type="range"

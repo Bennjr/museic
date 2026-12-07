@@ -8,6 +8,7 @@ import Collection from "./pages/collection";
 import Add from "./pages/add";
 import Settings from "./pages/settings";
 import Search from "./pages/search";
+import FullScreen from "./pages/full-screen";
 
 export default function Router() {
     return (
@@ -22,6 +23,7 @@ export default function Router() {
                 <Route path="collection" element={<Collection />} />
                 <Route path="collection/:id" element={<Collection />} />
 
+                <Route path="full-screen" element={<FullScreen />} />
                 <Route path="settings" element={<Settings />} />
                 <Route path="search" element={<Search />} />
                 <Route path="add" element={<Add />} />

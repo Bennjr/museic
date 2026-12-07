@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronUp, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
+import { useNavigate, NavLink, useLocation } from "react-router-dom";
 
 import Options from "./components/options";
 import { SongInfo } from "./components/song-info"
@@ -57,8 +58,8 @@ export default function NowPlayingBar() {
 
                     <div className="flex flex-row items-center gap-2 shrink-0">
                         <Options currentSong={player.currentSong} />
-                        <button className={iconBtn} aria-label="Expand" onClick={toggle}>
-                            <ChevronUp size={18} />
+                        <button className={iconBtn} aria-label={isFs ? "Collapse" : "Expand"} onClick={toggle}>
+                            <ChevronUp size={18} className={isFs ? "rotate-180" : ""} />
                         </button>
                     </div>
                 </div>
