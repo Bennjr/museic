@@ -16,7 +16,7 @@ export default function Layout() {
 
             <div className="flex flex-1 overflow-hidden">
                 {!isFs && <Sidebar />}
-                <section className="flex-1 overflow-hidden">
+                <section className="flex-1 overflow-hidden mb-14">
                     <Outlet />
                 </section>
             </div>

@@ -1,4 +1,4 @@
-import { Home, ListMusic, LibraryBig, List, LayoutGrid, Rows3, Plus, Music } from "lucide-react";
+import { Home, ListMusic, LibraryBig, List, LayoutGrid, Rows3, Plus } from "lucide-react";
 import { useState } from "react";
 import type { ComponentType } from "react";
 import { ResizableBox } from "react-resizable";
