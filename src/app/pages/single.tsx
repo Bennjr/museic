@@ -34,15 +34,23 @@ export default function FullScreen() {
 
     return (
         <div className="w-full h-full min-h-0 flex">
-            <section className="flex-1 min-w-0 min-h-0">
-                <div className="flex w-full h-full items-center justify-center">
+            <section className="flex-1 min-w-0 min-h-0 overflow-y-scroll">
+                <div className="relative flex w-full h-full items-center justify-center xl:p-32">
                     <img
                         src="/uraliin.jpg"
                         alt="song cover"
-                        className="max-w-full max-h-full object-contain xl:p-6 rounded-lg hover:shadow-2xl"
+                        className="w-full h-full object-contain"
                     />
-                    <div className="absolute bg-black p-4 rounded-full transparent-90">
+                    <div className="absolute bg-black/90 p-4 rounded-full">
                         <Play className="w-8 h-auto" />
+                    </div>
+                </div>
+                <div className="p-8 flex flex-col gap-8">
+                    <div className="w-full h-auto bg-foreground-dark p-4 rounded-lg">
+                        <p>Some desc</p>
+                    </div>
+                    <div className="w-full h-auto bg-foreground-dark p-4 rounded-lg">
+                        <p>Some other stuff</p>
                     </div>
                 </div>
             </section>
@@ -60,10 +68,9 @@ export default function FullScreen() {
                 style={{ width }}
                 className="shrink-0 min-h-0 flex flex-col gap-4 px-4 py-8 border-l border-foreground"
             >
-                <div className="w-full h-16 shrink-0 flex flex-row gap-6 border-b border-foreground">
-                    <button>One</button>
-                    <button>Two</button>
-                    <button>Three</button>
+                <div className="w-full h-16 shrink-0 flex flex-row gap-6 border-b border-foreground mt-20">
+                    <button className="w-full border-white active:border-b">UP NEXT</button>
+                    <button className="w-full">RELATED</button>
                 </div>
                 <ul className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4">
                     {songs.map((song: Song) => (

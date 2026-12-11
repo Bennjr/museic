@@ -159,6 +159,7 @@ select option {
     --color-accent: #709CFF;
     --color-background: #121212;
     --color-foreground: #292929;
+    --color-foreground-dark: #1f1f1f;
     --color-midground: #121212;
     --color-extra: #303030;
 
