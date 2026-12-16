@@ -46,27 +46,27 @@ export default function Decoration() {
     }, []);
 
     const buttonClass =
-        "h-full px-3 flex items-center justify-center hover:bg-gray-500 transition-default";
+        "h-full px-3 rounded-sm flex items-center justify-center hover:bg-gray-500 transition-default";
 
     return (
-        <div data-tauri-drag-region className="w-full h-8 grid grid-cols-5 bg-extra">
+        <div data-tauri-drag-region className="w-full h-10 grid grid-cols-5 bg-background">
             <section data-tauri-drag-region className="flex flex-row items-center px-2">
                 <img src="/brand/logo-white-on-nothing.svg" alt="" className="size-5" />
                 <h1 className="text-sm font-bold">Museic</h1>
             </section>
-            <section className="relative flex w-full max-w-[600px] col-span-3 justify-center">
-                <div className="relative flex w-full h-full items-center">
+            <section className="relative flex w-full col-span-3 justify-center p-0.5">
+                <div className="relative flex w-[80%] h-full items-center">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-c-text/50 pointer-events-none" />
                     <input
                         type="text"
                         placeholder="Search..."
                         value={search}
                         onChange={(e) => handleChange(e.target.value)}
-                        className="w-full h-6 pl-10 pr-3 rounded-lg bg-white/10 text-sm placeholder:text-c-text/40 outline-none focus:bg-white/15 transition-colors"
+                        className="w-full h-full pl-10 pr-3 rounded-lg bg-foreground text-sm placeholder:text-c-text/40 outline-none focus:bg-white/15 transition-colors"
                     />
                 </div>
             </section>
-            <section className="w-full h-8 flex flex-row justify-end">
+            <section className="w-full h-8 flex flex-row justify-end py-5">
                 <button className={buttonClass} onClick={() => appWindow.minimize()}>
                     <Minus size={16} />
                 </button>
@@ -82,4 +82,12 @@ export default function Decoration() {
             </section>
         </div>
     );
+}
+
+function PageOptions() {
+    return (
+        <div>
+            <p>hello</p>
+        </div>
+    )
 }

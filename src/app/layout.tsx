@@ -1,7 +1,6 @@
 import Sidebar from "@/components/extra/sidebar";
 import NowPlayingBar from "@/components/extra/now-playing-bar";
 import Decoration from "@/components/extra/decoration";
-import AddButton from "@/components/extra/add";
 import { Outlet } from "react-router-dom";
 import { useFs } from "./providers/fs-provider";
 
@@ -9,12 +8,12 @@ export default function Layout() {
     const { isFs } = useFs();
 
     return (
-        <main className="w-screen h-screen flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-sm">
+        <main className="w-screen h-screen border border-1 border-extra flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-lg">
             <Decoration />
 
             <div className="flex flex-1 overflow-hidden">
                 <Sidebar />
-                <section className="flex-1 overflow-hidden mb-14">
+                <section className="flex-1 overflow-hidden mb-14 p-1 rounded-lg">
                     <Outlet />
                 </section>
             </div>
@@ -28,5 +27,27 @@ export default function Layout() {
                 </div>
             )}
         </main>
+    );
+}
+
+import { Plus } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+function AddButton() {
+    const navigate = useNavigate();
+    const { pathname } = useLocation();
+    const isActive = pathname === "/add";
+
+    return (
+        <button
+            onClick={() => navigate("/add")}
+            aria-label="Add music"
+            className={`size-12 rounded-full flex items-center justify-center shadow-lg transition-colors active:scale-90 transition-default ${isActive
+                ? "bg-white text-black"
+                : "bg-accent text-white hover:bg-white hover:text-black"
+                }`}
+        >
+            <Plus className="size-5" />
+        </button>
     );
 }

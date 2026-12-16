@@ -39,7 +39,7 @@ export default function Collection() {
     if (!playlist) return null;
 
     return (
-        <div className="w-screen h-screen gradient-default">
+        <div className="page-default w-screen h-screen">
             <div className="relative h-full w-full p-6 md:p-8 flex flex-col gap-8">
                 {deleted ? (<PlaylistDeleted />) : ("")}
                 <div className="flex items-end gap-6">

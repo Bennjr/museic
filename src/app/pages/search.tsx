@@ -45,7 +45,7 @@ export default function Search() {
     const hasResults = songs.length > 0 || playlists.length > 0;
 
     return (
-        <div className="p-6 md:p-8 max-w-3xl mx-auto flex flex-col gap-8 h-full overflow-y-auto">
+        <div className="page-default p-6 md:p-8 mx-auto flex flex-col gap-8 h-full overflow-y-auto">
             {!hasQuery && <EmptyState text="Search your library" />}
             {hasQuery && loading && <EmptyState text="Searching..." />}
             {hasQuery && !loading && !hasResults && <EmptyState text={`No results for "${debouncedQuery}"`} />}

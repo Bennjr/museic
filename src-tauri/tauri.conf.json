@@ -13,8 +13,8 @@
     "windows": [
       {
         "title": "museic",
-        "width": 1300,
-        "height": 800,
+        "width": 1400,
+        "height": 850,
         "decorations": false,
         "shadow": false,
         "focus": true,

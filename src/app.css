@@ -69,6 +69,12 @@
     linear-gradient(to bottom right, var(--color-background) 40%, #121212, #1a1520);
 }
 
+.page-default {
+  background-color: var(--color-page);
+  padding: 2;
+  border-radius: 0.5rem;
+}
+
 /* BUTTON */
 
 .btn-accent {
@@ -157,10 +163,13 @@ select option {
 
   @theme {
     --color-accent: #709CFF;
-    --color-background: #121212;
+
+    --color-background: #181819;
+    --color-page: #1F2021;
     --color-foreground: #292929;
     --color-foreground-dark: #1f1f1f;
     --color-midground: #121212;
+
     --color-extra: #303030;
 
     --color-icon: #DBDBDB;

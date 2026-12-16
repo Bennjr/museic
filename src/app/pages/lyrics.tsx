@@ -4,7 +4,7 @@ import { useState } from "react"
 export default function Lyrics() {
     const [text, setText] = useState("Something")
     return (
-        <div className="w-full h-full overflow-y-scroll">
+        <div className="page-default w-full h-full overflow-y-scroll">
             <div className="w-full h-12 bg-extra p-2">
                 <p>Song banner</p>
             </div>

@@ -33,7 +33,7 @@ export default function FullScreen() {
     };
 
     return (
-        <div className="w-full h-full min-h-0 flex">
+        <div className="page-default w-full h-full min-h-0 flex">
             <section className="flex-1 min-w-0 min-h-0 overflow-y-scroll">
                 <div className="relative flex w-full h-full items-center justify-center xl:p-32">
                     <img

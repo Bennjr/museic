@@ -28,7 +28,7 @@ export default function Home() {
     const player = usePlayer();
 
     return (
-        <div className="w-full h-full gradient-default scroll-smooth overflow-y-auto">
+        <div className="page-default w-full h-full scroll-smooth overflow-y-auto">
             <div className="flex flex-col gap-16 p-8">
 
                 <SongRow title="Most recent" songs={recent.songs} loading={recent.loading} onPlay={player.playSong} />

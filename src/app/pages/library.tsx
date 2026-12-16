@@ -66,7 +66,7 @@ export default function Songs() {
     };
 
     return (
-        <div className="gradient-default w-screen h-screen">
+        <div className="page-default w-full h-full">
             <div className="p-4">
                 <div className="flex flex-row justify-between items-center gap-4 py-2">
                     <h1 className="text-2xl font-bold">Songs</h1>

@@ -32,7 +32,7 @@ export default function Topbar() {
     }, [location.pathname]);
 
     return (
-        <div className="w-full h-16 bg-background border-b border-foreground flex items-center px-4 justify-between">
+        <div className="w-full h-16 bg-background flex items-center px-4 justify-between">
             <div className="flex flex-row items-end">
                 <img src="/brand/logo-white-on-nothing.svg" alt="" className="size-8" />
                 <h1 className="text-xl font-bold">Museic</h1>

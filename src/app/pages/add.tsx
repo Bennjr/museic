@@ -15,7 +15,7 @@ export default function Add() {
     const [source, setSource] = useState<Source>("local");
 
     return (
-        <div className="w-full h-full gradient-default">
+        <div className="page-default w-full h-full">
             <div className="p-6 md:p-8 max-w-2xl mx-auto flex flex-col gap-8">
                 <div>
                     <h1 className="text-2xl font-bold">Add music</h1>

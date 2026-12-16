@@ -42,7 +42,7 @@ export default function Settings() {
     }, []);
 
     return (
-        <div className="w-screen h-screen gradient-default scroll-none overscroll-none overflow-hidden flex flex-col">
+        <div className="page-default w-screen h-screen scroll-none overscroll-none overflow-hidden flex flex-col">
             <Decoration />
 
             <div className="flex flex-row flex-1 gap-6 overflow-hidden">
