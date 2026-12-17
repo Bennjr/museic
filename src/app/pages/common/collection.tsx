@@ -2,7 +2,7 @@ import { Clock, Play, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useParams } from "react-router-dom";
-import { deletePlaylist } from "../utils/playlist";
+import { deletePlaylist } from "../../utils/playlist";
 import { useNavigate } from "react-router-dom";
 
 type Song = { id: number; name: string; description: string; author: string; added: string; length: string };

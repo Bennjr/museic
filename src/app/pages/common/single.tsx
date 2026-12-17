@@ -1,6 +1,6 @@
 import SongRow from "@/components/common/song-row"
 import { useEffect, useRef, useState } from "react";
-import { Song } from "../stores/player-store";
+import { Song } from "../../stores/player-store";
 import { Play } from "lucide-react"
 
 const MIN_WIDTH = 300;

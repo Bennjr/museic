@@ -33,6 +33,18 @@
         "focus": true,
         "transparent": true,
         "create": false
+      },
+      {
+        "title": "Popout",
+        "label": "popout",
+        "width": 600,
+        "height": 800,
+        "decorations": false,
+        "shadow": false,
+        "center": true,
+        "focus": true,
+        "transparent": true,
+        "create": false
       }
     ],
     "security": {

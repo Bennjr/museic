@@ -1,14 +1,14 @@
 import { Route, Routes } from "react-router-dom";
 
 import Layout from "./layout";
-import Home from "./pages/home";
-import Library from "./pages/library";
-import Lyrics from "./pages/lyrics";
-import Collection from "./pages/collection";
-import Add from "./pages/add";
-import Settings from "./pages/settings";
-import Search from "./pages/search";
-import FullScreen from "./pages/single";
+import Home from "./pages/common/home";
+import Library from "./pages/common/library";
+import Lyrics from "./pages/common/lyrics";
+import Collection from "./pages/common/collection";
+import Add from "./pages/common/add";
+import Settings from "./pages/window/settings";
+import Search from "./pages/common/search";
+import FullScreen from "./pages/common/single";
 
 export default function Router() {
     return (

@@ -3,12 +3,21 @@ import NowPlayingBar from "@/components/extra/now-playing-bar";
 import Decoration from "@/components/extra/decoration";
 import { Outlet } from "react-router-dom";
 import { useFs } from "./providers/fs-provider";
+import { useFileDrop, isDropping } from "./utils/filedrop";
 
 export default function Layout() {
     const { isFs } = useFs();
+    const navigate = useNavigate();
+
+    const handleDrop = useCallback((paths: string[]) => {
+        console.log(paths);
+        navigate("/add");
+    }, [navigate]);
+
+    useFileDrop(handleDrop);
 
     return (
-        <main className="w-screen h-screen border border-1 border-extra flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-lg">
+        <main className="w-screen h-screen border border-1 border-extra flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-lg" style={isDropping ? "bg-black" : "bg-background"}>
             <Decoration />
 
             <div className="flex flex-1 overflow-hidden">
@@ -32,6 +41,7 @@ export default function Layout() {
 
 import { Plus } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useCallback } from "react";
 
 function AddButton() {
     const navigate = useNavigate();
