@@ -3,7 +3,7 @@ import NowPlayingBar from "@/components/extra/now-playing-bar";
 import Decoration from "@/components/extra/decoration";
 import { Outlet } from "react-router-dom";
 import { useFs } from "./providers/fs-provider";
-import { useFileDrop, isDropping } from "./utils/filedrop";
+import { useFileDrop } from "./utils/filedrop";
 
 export default function Layout() {
     const { isFs } = useFs();
@@ -17,7 +17,7 @@ export default function Layout() {
     useFileDrop(handleDrop);
 
     return (
-        <main className="w-screen h-screen border border-1 border-extra flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-lg" style={isDropping ? "bg-black" : "bg-background"}>
+        <main className="w-screen h-screen border border-1 border-extra flex flex-col overflow-hidden overscroll-none bg-background text-c-text select-none rounded-lg">
             <Decoration />
 
             <div className="flex flex-1 overflow-hidden">

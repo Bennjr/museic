@@ -1,14 +1,14 @@
 import { Home, ListMusic, LibraryBig, List, LayoutGrid, Rows3, Plus } from "lucide-react";
 import { useRef, useState } from "react";
 import type { ComponentType, PointerEvent as ReactPointerEvent } from "react";
-import { usePlaylists, createPlaylist } from "../../../app/utils/playlist";
-import type { Playlist } from "../../../app/utils/playlist";
+import { useCollection, createCollection } from "../../../app/utils/playlist";
+import type { Collection as Collection, deleteCollection } from "../../../app/utils/playlist";
 import { useNavigate, useMatch, NavLink } from "react-router-dom";
 
 type ViewMode = "list" | "compact" | "grid";
 
-type PlaylistViewProps = {
-    playlists: Playlist[];
+type CollectionViewProps = {
+    collections: Collection[];
     activeId: number | null;
     onSelect: (id: number) => void;
 };
@@ -27,12 +27,12 @@ const itemState = (active: boolean) =>
         ? "bg-white/10 text-white gradient-button"
         : "text-c-text/70 hover:bg-white/5 hover:text-white";
 
-function PlaylistCover({ className = "" }: { className?: string }) {
+function CollectionCover({ className = "" }: { className?: string }) {
     return <div className={`bg-blue-500 shrink-0 shadow-sm ${className}`} />;
 }
 
 
-function PlaylistList({ playlists, activeId, onSelect }: PlaylistViewProps) {
+function CollectionList({ collections: playlists, activeId, onSelect }: CollectionViewProps) {
     return (
         <ul className="space-y-1">
             {playlists.map((list) => (
@@ -41,7 +41,7 @@ function PlaylistList({ playlists, activeId, onSelect }: PlaylistViewProps) {
                         onClick={() => onSelect(list.id)}
                         className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors group w-full text-left ${itemState(list.id === activeId)}`}
                     >
-                        <PlaylistCover className="size-10 rounded-md" />
+                        <CollectionCover className="size-10 rounded-md" />
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium truncate">{list.name}</p>
                             <p className="text-xs text-c-text/50 truncate">{list.description}</p>
@@ -53,17 +53,17 @@ function PlaylistList({ playlists, activeId, onSelect }: PlaylistViewProps) {
     );
 }
 
-function PlaylistCompact({ playlists, activeId, onSelect }: PlaylistViewProps) {
+function CollectionCompact({ collections: collections, activeId, onSelect }: CollectionViewProps) {
     return (
         <ul className="space-y-0.5">
-            {playlists.map((list) => (
+            {collections.map((list) => (
                 <li key={list.id}>
                     <button
                         onClick={() => onSelect(list.id)}
                         title={list.name}
                         className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors w-full text-left ${itemState(list.id === activeId)}`}
                     >
-                        <PlaylistCover className="size-5 rounded" />
+                        <CollectionCover className="size-5 rounded" />
                         <span className="text-sm truncate">{list.name}</span>
                     </button>
                 </li>
@@ -72,17 +72,17 @@ function PlaylistCompact({ playlists, activeId, onSelect }: PlaylistViewProps) {
     );
 }
 
-function PlaylistGrid({ playlists, activeId, onSelect }: PlaylistViewProps) {
+function CollectionGrid({ collections: collections, activeId, onSelect }: CollectionViewProps) {
     return (
         <ul className="grid grid-cols-2 gap-2 px-1">
-            {playlists.map((list) => (
+            {collections.map((list) => (
                 <li key={list.id} className="min-w-0">
                     <button
                         onClick={() => onSelect(list.id)}
                         title={list.name}
                         className={`flex flex-col gap-1.5 p-2 rounded-lg transition-colors w-full text-left ${itemState(list.id === activeId)}`}
                     >
-                        <PlaylistCover className="w-full aspect-square rounded-md" />
+                        <CollectionCover className="w-full aspect-square rounded-md" />
                         <p className="text-xs font-medium truncate">{list.name}</p>
                     </button>
                 </li>
@@ -91,10 +91,10 @@ function PlaylistGrid({ playlists, activeId, onSelect }: PlaylistViewProps) {
     );
 }
 
-function PlaylistCollapsed({ playlists, activeId, onSelect }: PlaylistViewProps) {
+function CollectionCollapsed({ collections: collections, activeId, onSelect }: CollectionViewProps) {
     return (
         <ul className="space-y-1">
-            {playlists.map((list) => (
+            {collections.map((list) => (
                 <li key={list.id}>
                     <button
                         onClick={() => onSelect(list.id)}
@@ -102,7 +102,7 @@ function PlaylistCollapsed({ playlists, activeId, onSelect }: PlaylistViewProps)
                         aria-label={list.name}
                         className={`flex items-center justify-center size-12 rounded-lg transition-colors ${itemState(list.id === activeId)}`}
                     >
-                        <PlaylistCover className="size-8 rounded-md" />
+                        <CollectionCover className="size-8 rounded-md" />
                     </button>
                 </li>
             ))}
@@ -110,10 +110,10 @@ function PlaylistCollapsed({ playlists, activeId, onSelect }: PlaylistViewProps)
     );
 }
 
-const VIEWS: Record<ViewMode, { component: ComponentType<PlaylistViewProps>; icon: typeof List; label: string }> = {
-    list: { component: PlaylistList, icon: List, label: "List view" },
-    compact: { component: PlaylistCompact, icon: Rows3, label: "Compact view" },
-    grid: { component: PlaylistGrid, icon: LayoutGrid, label: "Grid view" },
+const VIEWS: Record<ViewMode, { component: ComponentType<CollectionViewProps>; icon: typeof List; label: string }> = {
+    list: { component: CollectionList, icon: List, label: "List view" },
+    compact: { component: CollectionCompact, icon: Rows3, label: "Compact view" },
+    grid: { component: CollectionGrid, icon: LayoutGrid, label: "Grid view" },
 };
 
 
@@ -145,9 +145,9 @@ function NavItem({
     );
 }
 
-function nextDefaultName(playlists: Playlist[]) {
-    const base = "New playlist";
-    const taken = new Set(playlists.map((p) => p.name));
+function nextDefaultName(collections: Collection[]) {
+    const base = "New Collection";
+    const taken = new Set(collections.map((p) => p.name));
     if (!taken.has(base)) return base;
     let n = 2;
     while (taken.has(`${base} ${n}`)) n++;
@@ -156,7 +156,7 @@ function nextDefaultName(playlists: Playlist[]) {
 
 export default function Sidebar() {
     const navigate = useNavigate();
-    const match = useMatch("/playlist/:id");
+    const match = useMatch("/collection/:id");
     const activeId = match ? Number(match.params.id) : null;
 
     const [width, setWidth] = useState(256);
@@ -167,14 +167,14 @@ export default function Sidebar() {
 
     const drag = useRef({ startX: 0, startW: 0 });
 
-    const playlists = usePlaylists();
+    const collections = useCollection();
 
     const handleCreate = async () => {
         if (creating) return;
         setCreating(true);
         try {
-            const id = await createPlaylist(nextDefaultName(playlists));
-            navigate(`/playlist/${id}`);
+            const id = await createCollection(nextDefaultName(collections));
+            navigate(`/collection/${id}`);
         } catch (e) {
             console.error(e);
         } finally {
@@ -207,7 +207,7 @@ export default function Sidebar() {
     };
 
     const currentWidth = collapsed ? COLLAPSED_W : width;
-    const ActiveView = collapsed ? PlaylistCollapsed : VIEWS[view].component;
+    const ActiveView = collapsed ? CollectionCollapsed : VIEWS[view].component;
 
     return (
         <div
@@ -216,7 +216,7 @@ export default function Sidebar() {
         >
             <aside className="h-full w-full flex flex-col backdrop-blur-xl overflow-hidden">
                 <div className={`${collapsed ? "p-2" : "p-4"} space-y-6 h-full flex flex-col`}>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1 pb-4 border-b border-extra">
                         <NavItem to="/" icon={Home} label="Home" collapsed={collapsed} />
                         <NavItem to="/lyrics" icon={Home} label="Lyrics" collapsed={collapsed} />
                         <NavItem to="/library" icon={LibraryBig} label="Library" collapsed={collapsed} />
@@ -230,8 +230,8 @@ export default function Sidebar() {
                                     onClick={handleCreate}
                                     disabled={creating}
                                     className="p-2 rounded-md text-c-text/50 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-50"
-                                    aria-label="New playlist"
-                                    title="New playlist"
+                                    aria-label="New collection"
+                                    title="New collection"
                                 >
                                     <Plus className="size-4" />
                                 </button>
@@ -241,7 +241,7 @@ export default function Sidebar() {
                                 <div className="flex items-center gap-2">
                                     <ListMusic className="size-4 text-c-text/50" />
                                     <span className="text-xs font-semibold uppercase tracking-wider text-c-text/50">
-                                        Playlists
+                                        Collections
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-0.5">
@@ -249,7 +249,7 @@ export default function Sidebar() {
                                         onClick={handleCreate}
                                         disabled={creating}
                                         className="p-1.5 rounded-md text-c-text/50 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-50"
-                                        aria-label="New playlist"
+                                        aria-label="New collection"
                                     >
                                         <Plus className="size-3.5" />
                                     </button>
@@ -271,13 +271,13 @@ export default function Sidebar() {
                             </div>
                         )}
 
-                        {playlists.length === 0 ? (
-                            !collapsed && <p className="text-xs text-c-text/40 px-3">No playlists yet</p>
+                        {collections.length === 0 ? (
+                            !collapsed && <p className="text-xs text-c-text/40 px-3">No collections yet</p>
                         ) : (
                             <ActiveView
-                                playlists={playlists}
+                                collections={collections}
                                 activeId={activeId}
-                                onSelect={(id) => navigate(`/playlist/${id}`)}
+                                onSelect={(id) => navigate(`/collection/${id}`)}
                             />
                         )}
                     </div>

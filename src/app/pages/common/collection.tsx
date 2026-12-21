@@ -2,30 +2,30 @@ import { Clock, Play, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useParams } from "react-router-dom";
-import { deletePlaylist } from "../../utils/playlist";
+import { deleteCollection } from "../../utils/playlist";
 import { useNavigate } from "react-router-dom";
 
 type Song = { id: number; name: string; description: string; author: string; added: string; length: string };
-type PlaylistMeta = { id: number; name: string; description: string; created: string };
+type CollectionMeta = { id: number; name: string; description: string; created: string };
 
 export default function Collection() {
     const navigate = useNavigate();
     const { id } = useParams();
     const playlistId = Number(id);
 
-    const [playlist, setPlaylist] = useState<PlaylistMeta | null>(null);
+    const [playlist, setPlaylist] = useState<CollectionMeta | null>(null);
     const [songs, setSongs] = useState<Song[]>([]);
 
-    const [deleted, setDeleted] = useState(false)
+    const [deleted,] = useState(false)
 
     useEffect(() => {
-        invoke<[PlaylistMeta, Song[]]>("get_playlist_with_songs", { id: playlistId })
+        invoke<[CollectionMeta, Song[]]>("get_playlist_with_songs", { id: playlistId })
             .then(([meta, s]) => { setPlaylist(meta); setSongs(s); })
             .catch(console.error);
     }, [playlistId]);
 
     const delete_playlist = async () => {
-        await deletePlaylist(playlistId);
+        await deleteCollection(playlistId);
         navigate("/songs");
     }
 
@@ -39,9 +39,14 @@ export default function Collection() {
     if (!playlist) return null;
 
     return (
-        <div className="page-default w-screen h-screen">
+        <div className="page-default w-full h-full">
             <div className="relative h-full w-full p-6 md:p-8 flex flex-col gap-8">
-                {deleted ? (<PlaylistDeleted />) : ("")}
+                {deleted ? (
+                    <div className="justify-items-center justify-center fixed w-full h-full flex flex-col gap-4 bg-background z-50">
+                        <h1 className="text-4xl text-bold">Playlist successfully deleted</h1>
+                        <p>You can now return</p>
+                    </div>
+                ) : ("")}
                 <div className="flex items-end gap-6">
                     <div className="size-40 md:size-52 rounded-lg bg-foreground shadow-xl shrink-0" />
                     <div className="flex flex-col gap-2 min-w-0">
@@ -112,24 +117,24 @@ export default function Collection() {
     );
 }
 
-const PlaylistDeleted = () => {
+const HeroBanner = (playlist: CollectionMeta, songs: Song, delete_playlist: any) => {
     return (
-        <div className="justify-items-center justify-center fixed w-full h-full flex flex-col gap-4 bg-background z-50">
-            <h1 className="text-4xl text-bold">Playlist successfully deleted</h1>
-            <p>You can now return</p>
+        <div className="flex items-end gap-6">
+            <div className="size-40 md:size-52 rounded-lg bg-foreground shadow-xl shrink-0" />
+            <div className="flex flex-col gap-2 min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wider opacity-60">Playlist</p>
+                <h1 className="text-4xl md:text-5xl font-bold truncate">{playlist.name}</h1>
+                <p className="text-sm opacity-70">{playlist.description}</p>
+                <p className="text-sm opacity-50 mt-1">{songs.length} songs</p>
+            </div>
+            <button className="p-2 hover:bg-white" onClick={delete_playlist}>
+                <Trash />
+            </button>
         </div>
     )
 }
 
-const PlaylistConfig = () => {
-    return (
-        <div>
-
-        </div>
-    )
-}
-
-const PlaylistHero1 = (playlist: PlaylistMeta, songs: Song, delete_playlist: any) => {
+const HeroCover = (playlist: CollectionMeta, songs: Song, delete_playlist: any) => {
     return (
         <div className="flex items-end gap-6">
             <div className="size-40 md:size-52 rounded-lg bg-foreground shadow-xl shrink-0" />

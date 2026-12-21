@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 
 export function useFileDrop(onDrop: (paths: string[]) => void) {
-    const [isDropping, setDropping] = useState(false)
 
     useEffect(() => {
         let unlisten: (() => void) | undefined;
@@ -13,17 +12,15 @@ export function useFileDrop(onDrop: (paths: string[]) => void) {
                 if (event.payload.type === "drop") {
                     onDrop(event.payload.paths);
                 }
-                setDropping(true)
             })
             .then((fn) => {
                 if (cancelled) fn();
                 else unlisten = fn;
-                setDropping(false)
             });
 
         return () => {
             cancelled = true;
             unlisten?.();
         };
-    }, [onDrop, isDropping]);
+    }, [onDrop]);
 }

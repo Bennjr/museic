@@ -1,32 +1,32 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
-export type Playlist = { id: number; name: string; description: string; created: string };
+export type Collection = { id: number; name: string; description: string; created: string };
 
-let playlists: Playlist[] = [];
+let playlists: Collection[] = [];
 let initialLoad: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 const emit = () => listeners.forEach((l) => l());
 
-export async function refreshPlaylists() {
+export async function refreshCollection() {
     try {
-        playlists = await invoke<Playlist[]>("get_playlists");
+        playlists = await invoke<Collection[]>("get_playlists");
         emit();
     } catch (e) {
         console.error(e);
     }
 }
 
-export async function createPlaylist(name: string, description = "") {
+export async function createCollection(name: string, description = "") {
     const id = await invoke<number>("create_playlist", { name: name, description: description });
-    await refreshPlaylists();
+    await refreshCollection();
     return id;
 }
 
-export async function deletePlaylist(id: number) {
+export async function deleteCollection(id: number) {
     await invoke("delete_playlist", { id: id });
-    await refreshPlaylists();
+    await refreshCollection();
 }
 
 const subscribe = (listener: () => void) => {
@@ -35,10 +35,10 @@ const subscribe = (listener: () => void) => {
 };
 const getSnapshot = () => playlists;
 
-export function usePlaylists() {
+export function useCollection() {
     const list = useSyncExternalStore(subscribe, getSnapshot);
     useEffect(() => {
-        initialLoad ??= refreshPlaylists();
+        initialLoad ??= refreshCollection();
     }, []);
     return list;
 }
